@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://glancenav.github.io/"><img src="https://img.shields.io/badge/Project-Page-blue" alt="Project page"></a>
+  <a href="https://arxiv.org/abs/2611.30900"><img src="https://img.shields.io/badge/arXiv-2611.30900-b31b1b" alt="arXiv paper"></a>
   <a href="#results"><img src="https://img.shields.io/badge/Results-R2R--CE_%7C_RxR--CE-green" alt="Results"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-lightgrey" alt="License"></a>
 </p>
@@ -65,10 +66,17 @@ val-unseen; SR, SPL, OS and nDTW in %, NE in meters. One model is evaluated on b
 R2R-CE val-unseen has 1,839 episodes and RxR-CE val-unseen (English guide) has 3,669. Every episode is scored, and
 an episode that fails for any reason counts as a failure.
 
+**RxR-CE agent size.** 99 RxR-CE episodes, all in scene `oLBMNvg9in8`, have a goal that the standard agent cannot reach
+on the navmesh. For these episodes only, the evaluation uses the agent size of the RxR-CE benchmark (0.88 m high, 0.18 m
+radius; [`configs/eval/vln_rxr_rxrce_agent.yaml`](configs/eval/vln_rxr_rxrce_agent.yaml), episode list in
+[`configs/eval/rxr_rxrce_agent_episodes.json`](configs/eval/rxr_rxrce_agent_episodes.json)). The RxR-CE numbers above
+include this setting. With the standard agent for every episode (`--no-rxrce-agent-fix`), these 99 episodes count as
+failures and Stage 3 reaches 71.1% SR instead of 73.6%. Use that setting to compare with methods evaluated with one agent.
+
 ## Installation
 
 **Requirements.** Linux x86-64 with an NVIDIA GPU and a driver that supports CUDA 12.9. Each evaluation worker
-uses about 10 GB of GPU memory, so a 24 GB GPU can run two workers. Our results were produced on RTX PRO 6000
+needs up to about 15 GB of GPU memory at its peak, so plan one worker per 24 GB GPU. Our results were produced on RTX PRO 6000
 Blackwell (96 GB) GPUs.
 
 Evaluation uses two Conda environments. The simulator runs in a Habitat 0.2.4 environment (Python 3.9), set up as in
@@ -143,7 +151,7 @@ python scripts/evaluate.py --checkpoint checkpoints/GlanceNav/stage3_rl --datase
 # full R2R-CE val-unseen on 4 GPUs, 4 workers per GPU
 python scripts/evaluate.py --checkpoint checkpoints/GlanceNav/stage3_rl --dataset r2r --gpus 0,1,2,3 --workers-per-gpu 4
 
-# full RxR-CE val-unseen
+# full RxR-CE val-unseen (99 episodes use the RxR-CE agent size, see Results; --no-rxrce-agent-fix turns this off)
 python scripts/evaluate.py --checkpoint checkpoints/GlanceNav/stage3_rl --dataset rxr --gpus 0,1,2,3 --workers-per-gpu 4
 ```
 
@@ -233,7 +241,7 @@ match the code.
              with Streaming Memory and Counterfactual Rewind},
   author  = {Dao, Anh and Pham, Quan-Dung and Le, Danh Vinh and
              Le, Tuyen Pham and Nguyen, Quan and Shang, Yuzhang},
-  journal = {arXiv preprint},
+  journal = {arXiv preprint arXiv:2611.30900},
   year    = {2026}
 }
 ```
